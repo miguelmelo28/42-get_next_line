@@ -6,7 +6,7 @@
 /*   By: mmelo <mmelo@student.codam.nl>               +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2026/03/19 10:16:16 by mmelo         #+#    #+#                 */
-/*   Updated: 2026/03/24 14:59:42 by mmelo         ########   odam.nl         */
+/*   Updated: 2026/03/26 14:20:03 by mmelo         ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static char	*return_string(char *rest)
 	return (new);
 }
 
-char *read_line(char *rest, int fd)
+static char *read_line(char *rest, int fd)
 {
 	char	*buf;
 	int		count;
@@ -90,4 +90,3 @@ char	*get_next_line(int fd)
 	rest = extract(rest);
 	return (str);
 }
-
