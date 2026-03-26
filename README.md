@@ -12,8 +12,6 @@ char *get_next_line(int fd);
 
 **Returns:** A heap-allocated string containing the next line (including the trailing `\n` if present), or `NULL` on end-of-file or error.
 
-
-
 ## Files
 
 | File | Description |
@@ -21,8 +19,6 @@ char *get_next_line(int fd);
 | `get_next_line.c` | Core logic: entry point, read loop, line building, state management |
 | `get_next_line_utils.c` | Helper functions: `ft_strlen`, `ft_strchr`, `ft_memmove`, `ft_strjoin_alt`, `ft_strdup` |
 | `get_next_line.h` | Header — prototypes and used libraries.
-
-
 
 ## How it works
 
@@ -63,8 +59,6 @@ Key point: `ft_strjoin_alt` always frees its first argument (`s1`) before return
 
 The scratch buffer is allocated once before the loop and freed once after, avoiding repeated malloc/free overhead per iteration.
 
-
-
 ### Stage 2 — `return_string()`: get the current line
 
 ```c
@@ -80,8 +74,6 @@ This function never touches `rest` itself — it only reads from it. Ownership o
 
 Note: if `rest` is an empty string (`!*rest`), `NULL` is returned, which is the correct signal for end-of-file.
 
-
-
 ### Stage 3 — `extract()`: advance past the returned line
 
 ```c
@@ -95,8 +87,6 @@ Figures out what should be carried over into the next call:
 
 Crucially, `extract()` **always frees `rest`** before returning. Since `rest` was the heap string produced by `read_line`, this is the point where it is cleaned up. The next call to `get_next_line` will start with either a fresh partial string or `NULL`.
 
-
-
 ## Helper functions (`get_next_line_utils.c`)
 
 | Function | Purpose |
@@ -106,8 +96,6 @@ Crucially, `extract()` **always frees `rest`** before returning. Since `rest` wa
 | `ft_memmove` | Safe byte-copy that handles overlapping regions. Copies forwards if `src > dest`, backwards otherwise. |
 | `ft_strjoin_alt` | Join `s1` and `s2`, where only `count` bytes of `s2` are used (not `strlen`). Frees `s1` on success. If `s1` is `NULL`, treats it as an empty string — this handles the very first call when `rest` has not been initialised yet. |
 | `ft_strdup` | Standard string duplicate using `ft_memmove`. |
-
-
 
 ## Design decisions & justifications
 
@@ -128,8 +116,6 @@ cc -D BUFFER_SIZE=4096 get_next_line.c get_next_line_utils.c
 ```
 
 Larger values mean fewer syscalls (better throughput on large files); smaller values use less memory per call. The implementation is correct for any positive value.
-
-
 
 ## Usage example
 
@@ -153,16 +139,12 @@ int main(void)
 }
 ```
 
-
-
 ## Compilation
 
 ```bash
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 \
    get_next_line.c get_next_line_utils.c <files>.c
 ```
-
-
 
 ## Resources
  
